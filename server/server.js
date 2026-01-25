@@ -15,7 +15,7 @@ await connectDB()
 //middleware
 app.use(
   cors({
-    origin: "https://car-rental-ashen-nine.vercel.app",
+    origin: "https://car-rental-great-stack-3xmv.vercel.app",
     credentials: true,
   })
 );
