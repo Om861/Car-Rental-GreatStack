@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import Title from "../components/Title";
 import { assets } from "../assets/assets";
 import CarCard from "../components/CarCard";
 import { useSearchParams } from "react-router-dom";
@@ -21,7 +20,7 @@ const Cars = () => {
 
   const [filteredCars, setFilteredCars] = useState([]);
 
-  // ✅ FINAL DIMENSION Spotlight Follow
+  // ✅ Spotlight Follow (Final Dimension)
   const ref = useRef(null);
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
@@ -93,34 +92,42 @@ const Cars = () => {
 
   return (
     <section ref={ref} className="relative overflow-hidden">
-      {/* =================== FINAL DIMENSION HEADER =================== */}
+      {/* =================== PREMIUM GLASS HEADER =================== */}
       <div className="relative">
         {/* Background Layer */}
         <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#020617] via-[#0B3DBF] to-[#A9CFFF]" />
+          {/* Pastel Base Gradient (Screenshot vibe) */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#EEF2FF] via-[#ECFEFF] to-[#F8FAFC]" />
 
-          {/* Spotlight */}
+          {/* Soft tint */}
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-sky-400/10" />
+
+          {/* Spotlight follow */}
           <motion.div
-            className="absolute inset-0 opacity-[0.45]"
+            className="absolute inset-0 opacity-[0.55]"
             style={{
               background: `radial-gradient(circle at ${smx.get() * 100}% ${
                 smy.get() * 100
-              }%, rgba(255,255,255,0.18), transparent 55%)`,
+              }%, rgba(37,99,235,0.18), transparent 55%)`,
             }}
           />
 
           {/* Aurora mesh */}
-          <div className="absolute inset-0 opacity-[0.30] bg-[radial-gradient(circle_at_18%_18%,rgba(255,255,255,0.18)_0%,transparent_55%),radial-gradient(circle_at_82%_28%,rgba(255,255,255,0.16)_0%,transparent_60%),radial-gradient(circle_at_28%_88%,rgba(255,255,255,0.14)_0%,transparent_60%)] animate-[meshMove_10s_ease-in-out_infinite]" />
+          <div className="absolute inset-0 opacity-[0.25] bg-[radial-gradient(circle_at_18%_18%,rgba(37,99,235,0.14)_0%,transparent_55%),radial-gradient(circle_at_82%_28%,rgba(14,165,233,0.13)_0%,transparent_60%),radial-gradient(circle_at_28%_88%,rgba(37,99,235,0.10)_0%,transparent_60%)] animate-[meshMove_10s_ease-in-out_infinite]" />
 
-          {/* Grid */}
-          <div className="absolute inset-0 opacity-[0.12]">
-            <div className="h-full w-full bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.35)_1px,transparent_0)] [background-size:18px_18px]" />
+          {/* Premium dotted grid */}
+          <div className="absolute inset-0 opacity-[0.10]">
+            <div className="h-full w-full bg-[radial-gradient(circle_at_1px_1px,rgba(15,23,42,0.20)_1px,transparent_0)] [background-size:18px_18px]" />
           </div>
 
           {/* Noise */}
-          <div className="absolute inset-0 opacity-[0.10] mix-blend-overlay pointer-events-none">
+          <div className="absolute inset-0 opacity-[0.08] mix-blend-overlay pointer-events-none">
             <div className="h-full w-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
           </div>
+
+          {/* Floating blobs */}
+          <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-primary/15 blur-3xl animate-[float_9s_ease-in-out_infinite]" />
+          <div className="absolute -bottom-28 -right-28 h-[420px] w-[420px] rounded-full bg-sky-400/15 blur-3xl animate-[float_11s_ease-in-out_infinite]" />
         </div>
 
         {/* Header Content */}
@@ -135,14 +142,11 @@ const Cars = () => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1 }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-5 py-2 backdrop-blur-xl"
+            className="inline-flex items-center gap-2 rounded-full bg-white/70 border border-gray-200/70 px-6 py-2 backdrop-blur-xl shadow-sm"
           >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-60"></span>
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300"></span>
-            </span>
-            <p className="text-xs sm:text-sm font-black tracking-widest text-white/85 uppercase">
-              Marketplace
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <p className="text-xs sm:text-sm font-black tracking-widest text-gray-700 uppercase">
+              Exclusive Alerts • Premium Deals
             </p>
           </motion.div>
 
@@ -151,10 +155,10 @@ const Cars = () => {
             initial={{ opacity: 0, y: 20, filter: "blur(12px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.85, delay: 0.15, ease: "easeOut" }}
-            className="mt-6 text-4xl md:text-6xl font-black leading-tight text-white drop-shadow-[0_30px_80px_rgba(0,0,0,0.7)]"
+            className="mt-6 text-4xl md:text-6xl font-black leading-tight text-slate-900"
           >
             Available{" "}
-            <span className="text-yellow-200 drop-shadow-[0_25px_60px_rgba(0,0,0,0.55)]">
+            <span className="text-primary drop-shadow-[0_18px_50px_rgba(37,99,235,0.30)]">
               Cars
             </span>
           </motion.h1>
@@ -163,7 +167,7 @@ const Cars = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25 }}
-            className="mt-4 max-w-2xl text-white/80 text-sm sm:text-base leading-relaxed"
+            className="mt-4 max-w-2xl text-slate-600 text-sm sm:text-base leading-relaxed"
           >
             Browse premium vehicles for your next trip. Verified listings, secure
             payments, and instant booking — all in one place.
@@ -176,27 +180,27 @@ const Cars = () => {
             transition={{ duration: 0.7, delay: 0.35, ease: "easeOut" }}
             className="mt-10 w-full max-w-2xl"
           >
-            <div className="relative overflow-hidden rounded-full border border-white/15 bg-white/10 backdrop-blur-2xl shadow-[0_45px_120px_-70px_rgba(0,0,0,0.75)]">
-              {/* Glow */}
-              <div className="pointer-events-none absolute -inset-[2px] rounded-full bg-gradient-to-r from-white/20 via-transparent to-white/15 blur-xl opacity-70" />
+            <div className="relative overflow-hidden rounded-[20px] border border-gray-200/70 bg-white/70 backdrop-blur-2xl shadow-[0_45px_120px_-80px_rgba(15,23,42,0.25)]">
+              {/* Glow ring */}
+              <div className="pointer-events-none absolute -inset-[2px] rounded-[22px] bg-gradient-to-r from-primary/15 via-transparent to-sky-400/15 blur-xl opacity-80" />
 
-              <div className="relative flex items-center gap-3 px-5 py-3">
+              <div className="relative flex items-center gap-3 px-5 py-4">
                 <img
                   src={assets.search_icon}
                   alt="Search"
-                  className="w-5 opacity-80"
+                  className="w-5 opacity-70"
                 />
                 <input
                   onChange={(e) => setInput(e.target.value)}
                   value={input}
                   type="text"
                   placeholder="Search by brand, model, category, transmission..."
-                  className="w-full bg-transparent outline-none text-white placeholder:text-white/50 font-semibold"
+                  className="w-full bg-transparent outline-none text-slate-700 placeholder:text-slate-400 font-semibold"
                 />
                 <img
                   src={assets.filter_icon}
                   alt="Filter"
-                  className="w-5 opacity-80"
+                  className="w-5 opacity-70"
                 />
               </div>
             </div>
@@ -205,20 +209,20 @@ const Cars = () => {
             <div className="mt-4 flex flex-wrap justify-center gap-3">
               {isSearchData ? (
                 <>
-                  <div className="rounded-full bg-white/10 border border-white/15 px-4 py-2 text-xs sm:text-sm text-white/85 backdrop-blur-xl">
-                    📍 <span className="font-black text-white">{pickupLocation}</span>
+                  <div className="rounded-full bg-white/70 border border-gray-200/70 px-4 py-2 text-xs sm:text-sm text-gray-700 backdrop-blur-xl shadow-sm">
+                    📍 <span className="font-black">{pickupLocation}</span>
                   </div>
-                  <div className="rounded-full bg-white/10 border border-white/15 px-4 py-2 text-xs sm:text-sm text-white/85 backdrop-blur-xl">
+                  <div className="rounded-full bg-white/70 border border-gray-200/70 px-4 py-2 text-xs sm:text-sm text-gray-700 backdrop-blur-xl shadow-sm">
                     🗓 Pickup:{" "}
-                    <span className="font-black text-white">{pickupDate}</span>
+                    <span className="font-black">{pickupDate}</span>
                   </div>
-                  <div className="rounded-full bg-white/10 border border-white/15 px-4 py-2 text-xs sm:text-sm text-white/85 backdrop-blur-xl">
+                  <div className="rounded-full bg-white/70 border border-gray-200/70 px-4 py-2 text-xs sm:text-sm text-gray-700 backdrop-blur-xl shadow-sm">
                     ✅ Return:{" "}
-                    <span className="font-black text-white">{returnDate}</span>
+                    <span className="font-black">{returnDate}</span>
                   </div>
                 </>
               ) : (
-                <div className="rounded-full bg-white/10 border border-white/15 px-4 py-2 text-xs sm:text-sm text-white/85 backdrop-blur-xl">
+                <div className="rounded-full bg-white/70 border border-gray-200/70 px-4 py-2 text-xs sm:text-sm text-gray-700 backdrop-blur-xl shadow-sm">
                   ⚡ Showing all cars. Use search to filter instantly.
                 </div>
               )}
@@ -231,8 +235,8 @@ const Cars = () => {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.7, delay: 0.4 }}
-        className="px-6 md:px-16 lg:px-24 xl:px-32 py-16"
+        transition={{ duration: 0.7, delay: 0.3 }}
+        className="px-6 md:px-16 lg:px-24 xl:px-32 py-16 bg-white"
       >
         {/* Top Info Bar */}
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -242,14 +246,14 @@ const Cars = () => {
             cars
           </p>
 
-          <div className="flex items-center gap-3">
-            <span className="rounded-full border border-gray-200 bg-white/70 px-4 py-2 text-xs font-bold text-gray-700 backdrop-blur-xl">
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="rounded-full border border-gray-200 bg-white/70 px-4 py-2 text-xs font-bold text-gray-700 backdrop-blur-xl shadow-sm">
               ✅ Verified Listings
             </span>
-            <span className="rounded-full border border-gray-200 bg-white/70 px-4 py-2 text-xs font-bold text-gray-700 backdrop-blur-xl">
+            <span className="rounded-full border border-gray-200 bg-white/70 px-4 py-2 text-xs font-bold text-gray-700 backdrop-blur-xl shadow-sm">
               🔒 Secure Payment
             </span>
-            <span className="rounded-full border border-gray-200 bg-white/70 px-4 py-2 text-xs font-bold text-gray-700 backdrop-blur-xl">
+            <span className="rounded-full border border-gray-200 bg-white/70 px-4 py-2 text-xs font-bold text-gray-700 backdrop-blur-xl shadow-sm">
               ⚡ Instant Booking
             </span>
           </div>
@@ -272,7 +276,7 @@ const Cars = () => {
         {/* Empty State */}
         {filteredCars.length === 0 && (
           <div className="max-w-2xl mx-auto mt-16 text-center">
-            <div className="rounded-[28px] border border-gray-200 bg-white/70 backdrop-blur-xl shadow-[0_30px_80px_-35px_rgba(0,0,0,0.18)] p-10">
+            <div className="rounded-[28px] border border-gray-200 bg-white shadow-[0_30px_80px_-35px_rgba(0,0,0,0.18)] p-10">
               <p className="text-2xl font-black text-gray-900">
                 No cars found 😢
               </p>
@@ -287,6 +291,10 @@ const Cars = () => {
       {/* Keyframes */}
       <style>
         {`
+          @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-16px); }
+          }
           @keyframes meshMove {
             0%, 100% { transform: translate(0px, 0px) scale(1); }
             50% { transform: translate(-25px, 16px) scale(1.03); }
