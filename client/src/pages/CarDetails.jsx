@@ -13,7 +13,6 @@ const CarDetails = () => {
 
   const navigate = useNavigate();
   const [car, setCar] = useState(null);
-
   const currency = import.meta.env.VITE_CURRENCY;
 
   // ✅ PAGE SPOTLIGHT
@@ -53,16 +52,16 @@ const CarDetails = () => {
     const handleMove = (e) => {
       const rect = el.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
+      const y = (e.clientX - rect.left) / rect.height; // ✅ fix is below
       bx.set(x);
-      by.set(y);
+      by.set((e.clientY - rect.top) / rect.height);
     };
 
     el.addEventListener("mousemove", handleMove);
     return () => el.removeEventListener("mousemove", handleMove);
   }, [bx, by]);
 
-  // ✅ CAR HOLOGRAM STAGE (3D)
+  // ✅ CAR STAGE (3D)
   const stageRef = useRef(null);
   const cx = useMotionValue(0.5);
   const cy = useMotionValue(0.5);
@@ -135,38 +134,49 @@ const CarDetails = () => {
   };
 
   useEffect(() => {
-    setCar(cars.find((car) => car._id === id));
+    setCar(cars.find((c) => c._id === id));
   }, [cars, id]);
+
+  // ✅ FEATURES LIST (STATIC FOR ALL CARS)
+  const features = [
+    { name: "360° Camera", icon: assets.check_icon },
+    { name: "Bluetooth Audio", icon: assets.check_icon },
+    { name: "GPS Navigation", icon: assets.check_icon },
+    { name: "Premium AC", icon: assets.check_icon },
+    { name: "USB Fast Charging", icon: assets.check_icon },
+    { name: "Rear View Assist", icon: assets.check_icon },
+  ];
 
   return car ? (
     <section
       ref={pageRef}
-      className="relative px-6 md:px-16 lg:px-24 xl:px-32 mt-14 overflow-hidden"
+      className="relative px-6 md:px-16 lg:px-24 xl:px-32 mt-14 overflow-hidden pb-16"
     >
-      {/* =================== UNIQUE CINEMATIC BACKGROUND =================== */}
+      {/* =================== PREMIUM PASTEL BACKGROUND =================== */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#020617] via-[#0b3dbf] to-[#A9CFFF]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#EEF2FF] via-[#ECFEFF] to-[#F8FAFC]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-sky-400/10" />
 
-        {/* Spotlight */}
+        {/* spotlight follow */}
         <motion.div
-          className="absolute inset-0 opacity-[0.40]"
+          className="absolute inset-0 opacity-[0.55]"
           style={{
             background: `radial-gradient(circle at ${smx.get() * 100}% ${
               smy.get() * 100
-            }%, rgba(255,255,255,0.20), transparent 60%)`,
+            }%, rgba(37,99,235,0.18), transparent 60%)`,
           }}
         />
 
-        {/* Aurora */}
-        <div className="absolute inset-0 opacity-[0.28] bg-[radial-gradient(circle_at_22%_18%,rgba(255,255,255,0.18)_0%,transparent_60%),radial-gradient(circle_at_82%_38%,rgba(255,255,255,0.14)_0%,transparent_60%),radial-gradient(circle_at_30%_88%,rgba(255,255,255,0.12)_0%,transparent_60%)] animate-[meshMove_10s_ease-in-out_infinite]" />
+        {/* mesh */}
+        <div className="absolute inset-0 opacity-[0.22] bg-[radial-gradient(circle_at_22%_18%,rgba(37,99,235,0.14)_0%,transparent_60%),radial-gradient(circle_at_82%_38%,rgba(14,165,233,0.13)_0%,transparent_60%),radial-gradient(circle_at_30%_88%,rgba(37,99,235,0.10)_0%,transparent_60%)] animate-[meshMove_10s_ease-in-out_infinite]" />
 
-        {/* Grid */}
-        <div className="absolute inset-0 opacity-[0.12]">
-          <div className="h-full w-full bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.35)_1px,transparent_0)] [background-size:18px_18px]" />
+        {/* dotted grid */}
+        <div className="absolute inset-0 opacity-[0.10]">
+          <div className="h-full w-full bg-[radial-gradient(circle_at_1px_1px,rgba(15,23,42,0.20)_1px,transparent_0)] [background-size:18px_18px]" />
         </div>
 
-        {/* Noise */}
-        <div className="absolute inset-0 opacity-[0.10] mix-blend-overlay pointer-events-none">
+        {/* noise */}
+        <div className="absolute inset-0 opacity-[0.07] mix-blend-overlay pointer-events-none">
           <div className="h-full w-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
         </div>
       </div>
@@ -177,16 +187,16 @@ const CarDetails = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55 }}
         onClick={() => navigate(-1)}
-        className="group inline-flex items-center gap-2 mb-6 text-white/80 font-semibold cursor-pointer"
+        className="group inline-flex items-center gap-2 mb-7 text-slate-600 font-semibold cursor-pointer"
       >
-        <span className="flex items-center justify-center h-10 w-10 rounded-full border border-white/15 bg-white/10 backdrop-blur-xl shadow-sm transition-all duration-300 group-hover:-translate-y-1">
+        <span className="flex items-center justify-center h-10 w-10 rounded-full border border-gray-200/70 bg-white/70 backdrop-blur-xl shadow-sm transition-all duration-300 group-hover:-translate-y-1">
           <img
             src={assets.arrow_icon}
             alt="back"
-            className="w-4 rotate-180 opacity-90 brightness-200"
+            className="w-4 rotate-180 opacity-80"
           />
         </span>
-        <span className="group-hover:text-yellow-200 transition">
+        <span className="group-hover:text-primary transition">
           Back to all cars
         </span>
       </motion.button>
@@ -200,7 +210,7 @@ const CarDetails = () => {
           transition={{ duration: 0.65, ease: "easeOut" }}
           className="lg:col-span-2 space-y-10"
         >
-          {/* =================== HOLOGRAM CAR STAGE =================== */}
+          {/* =================== CAR STAGE =================== */}
           <motion.div
             ref={stageRef}
             whileHover={{
@@ -210,54 +220,34 @@ const CarDetails = () => {
               y: -6,
             }}
             style={{ transformStyle: "preserve-3d" }}
-            className="relative overflow-hidden rounded-[34px] border border-white/15 bg-white/10 backdrop-blur-2xl shadow-[0_80px_180px_-120px_rgba(0,0,0,0.95)]"
+            className="relative overflow-hidden rounded-[34px] border border-gray-200/70 bg-white/70 backdrop-blur-2xl shadow-[0_70px_160px_-120px_rgba(15,23,42,0.30)]"
           >
-            {/* Cursor glow */}
             <motion.div
-              className="pointer-events-none absolute inset-0 opacity-[0.65]"
+              className="pointer-events-none absolute inset-0 opacity-[0.50]"
               style={{
                 background: `radial-gradient(circle at ${scx.get() * 100}% ${
                   scy.get() * 100
-                }%, rgba(255,255,255,0.22), transparent 62%)`,
+                }%, rgba(37,99,235,0.16), transparent 62%)`,
               }}
             />
 
-            {/* Rotating neon ring */}
             <div className="absolute inset-0 pointer-events-none">
-              <div className="absolute -inset-[6px] rounded-[38px] bg-gradient-to-r from-white/20 via-transparent to-white/10 blur-xl opacity-70 animate-[spinSlow_12s_linear_infinite]" />
+              <div className="absolute -inset-[6px] rounded-[38px] bg-gradient-to-r from-primary/20 via-transparent to-sky-400/15 blur-xl opacity-75 animate-[spinSlow_12s_linear_infinite]" />
             </div>
 
-            {/* Car Image */}
             <div style={{ transform: "translateZ(50px)" }} className="relative">
               <img
                 src={car.image}
                 alt="car"
                 className="w-full h-auto md:max-h-[480px] object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
 
-              {/* Cinematic overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-              {/* Scanline effect */}
-              <div className="absolute inset-0 opacity-[0.08] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.25)_1px,transparent_1px)] [background-size:100%_6px]" />
-
-              {/* Floating Badge */}
-              <div className="absolute top-6 left-6 flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-2 backdrop-blur-xl">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-60"></span>
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300"></span>
-                </span>
-                <p className="text-xs font-black tracking-widest text-white/90 uppercase">
-                  Hologram Ride Mode
-                </p>
-              </div>
-
-              {/* Price Capsule */}
-              <div className="absolute bottom-6 right-6 rounded-2xl bg-black/65 text-white px-5 py-3 backdrop-blur-xl shadow-lg">
+              <div className="absolute bottom-6 right-6 rounded-2xl bg-white/75 text-slate-900 px-5 py-3 backdrop-blur-xl shadow-md border border-gray-200/60">
                 <p className="text-lg font-black">
                   {currency}
                   {car.pricePerDay}
-                  <span className="text-sm text-white/70 font-semibold">
+                  <span className="text-sm text-slate-500 font-semibold">
                     {" "}
                     / day
                   </span>
@@ -268,11 +258,13 @@ const CarDetails = () => {
 
           {/* Title */}
           <div>
-            <h1 className="text-3xl md:text-5xl font-black text-white drop-shadow-[0_40px_80px_rgba(0,0,0,0.85)]">
+            <h1 className="text-3xl md:text-5xl font-black text-slate-900">
               {car.brand}{" "}
-              <span className="text-yellow-200">{car.model}</span>
+              <span className="text-primary drop-shadow-[0_18px_50px_rgba(37,99,235,0.25)]">
+                {car.model}
+              </span>
             </h1>
-            <p className="text-white/70 font-semibold mt-3">
+            <p className="text-slate-600 font-semibold mt-3">
               {car.category} • {car.year} • {car.location}
             </p>
           </div>
@@ -288,27 +280,48 @@ const CarDetails = () => {
               <motion.div
                 key={text}
                 whileHover={{ y: -6, scale: 1.02 }}
-                className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-xl
-                shadow-[0_35px_90px_-55px_rgba(0,0,0,0.75)] p-4 text-center"
+                className="relative overflow-hidden rounded-2xl border border-gray-200/70 bg-white/70 backdrop-blur-xl shadow-sm p-4 text-center"
               >
-                <img
-                  src={icon}
-                  alt=""
-                  className="h-5 mx-auto mb-2 opacity-90 brightness-200"
-                />
-                <p className="text-sm font-black text-white/90">{text}</p>
+                <img src={icon} alt="" className="h-5 mx-auto mb-2 opacity-80" />
+                <p className="text-sm font-black text-slate-700">{text}</p>
               </motion.div>
             ))}
           </div>
 
+          {/* ✅ FEATURES SECTION FIXED ✅ */}
+          <div className="rounded-[28px] border border-gray-200/70 bg-white/70 backdrop-blur-xl p-6 shadow-sm">
+            <h2 className="text-xl font-black text-slate-900 mb-4">
+              Car Features ✨
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {features.map((f) => (
+                <motion.div
+                  key={f.name}
+                  whileHover={{ y: -4, scale: 1.01 }}
+                  className="flex items-center gap-3 rounded-2xl border border-gray-200/60 bg-white/60 px-4 py-3"
+                >
+                  <span className="h-9 w-9 rounded-full bg-primary/10 flex items-center justify-center">
+                    <img src={f.icon} alt="" className="h-4 opacity-90" />
+                  </span>
+                  <p className="text-slate-700 font-semibold text-sm">
+                    {f.name}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
           {/* Description */}
-          <div className="rounded-[28px] border border-white/15 bg-white/10 backdrop-blur-xl p-6 shadow-[0_45px_110px_-70px_rgba(0,0,0,0.75)]">
-            <h2 className="text-xl font-black text-white mb-3">Description</h2>
-            <p className="text-white/75 leading-relaxed">{car.description}</p>
+          <div className="rounded-[28px] border border-gray-200/70 bg-white/70 backdrop-blur-xl p-6 shadow-sm">
+            <h2 className="text-xl font-black text-slate-900 mb-3">
+              Description
+            </h2>
+            <p className="text-slate-600 leading-relaxed">{car.description}</p>
           </div>
         </motion.div>
 
-        {/* RIGHT SIDE: ✅ UNIQUE HUD BOOKING CARD */}
+        {/* RIGHT SIDE: BOOKING SUMMARY */}
         <motion.form
           ref={bookingRef}
           onSubmit={handleSubmit}
@@ -319,61 +332,37 @@ const CarDetails = () => {
             y: -8,
           }}
           style={{ transformStyle: "preserve-3d" }}
-          className="relative h-max sticky top-20 overflow-hidden rounded-[34px] border border-white/15 bg-white/10 backdrop-blur-2xl
-          shadow-[0_90px_220px_-140px_rgba(0,0,0,0.95)] p-6 space-y-6"
+          className="relative h-max sticky top-20 overflow-hidden rounded-[34px] border border-gray-200/70 bg-white/75 backdrop-blur-2xl shadow-[0_70px_160px_-120px_rgba(15,23,42,0.35)] p-6 space-y-6"
         >
-          {/* Cursor glow */}
           <motion.div
-            className="pointer-events-none absolute inset-0 opacity-[0.70]"
+            className="pointer-events-none absolute inset-0 opacity-[0.55]"
             style={{
               background: `radial-gradient(circle at ${sbx.get() * 100}% ${
                 sby.get() * 100
-              }%, rgba(255,255,255,0.22), transparent 65%)`,
+              }%, rgba(37,99,235,0.18), transparent 65%)`,
             }}
           />
 
-          <div
-            className="relative"
-            style={{
-              transform: "translateZ(45px)",
-            }}
-          >
-            <h2 className="text-white font-black text-2xl">
-              Booking HUD ⚡
+          <div className="relative" style={{ transform: "translateZ(45px)" }}>
+            <h2 className="text-slate-900 font-black text-2xl">
+              Booking Summary ⚡
             </h2>
 
-            <p className="text-white/60 text-sm mt-1">
-              Cinematic checkout experience
-            </p>
-
-            {/* Live Price */}
-            <div className="mt-4 rounded-2xl border border-white/15 bg-white/10 px-4 py-3">
+            {/* Total */}
+            <div className="mt-4 rounded-2xl border border-gray-200/70 bg-white/70 px-4 py-3 shadow-sm">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-black tracking-widest text-white/60 uppercase">
-                  Total ({totalDays || 0} days)
+                <p className="text-xs font-black tracking-widest text-slate-500 uppercase">
+                  Total ({totalDays || 0} Days)
                 </p>
-                <p className="text-lg font-black text-yellow-200">
+                <p className="text-lg font-black text-primary">
                   {currency}
                   {totalPrice || 0}
                 </p>
               </div>
-
-              {/* Progress bar */}
-              <div className="mt-3 h-2 rounded-full bg-white/10 overflow-hidden">
-                <motion.div
-                  initial={{ width: "0%" }}
-                  animate={{ width: totalDays > 0 ? "100%" : "25%" }}
-                  transition={{ duration: 0.7 }}
-                  className="h-full bg-gradient-to-r from-yellow-200 via-white to-sky-200"
-                />
-              </div>
             </div>
 
-            <hr className="border-white/10 my-6" />
-
-            {/* Pickup Date */}
-            <div className="flex flex-col gap-2">
-              <label className="text-white/70 font-black text-sm">
+            <div className="flex flex-col gap-2 mt-5">
+              <label className="text-slate-600 font-black text-sm">
                 Pickup Date
               </label>
               <input
@@ -381,14 +370,13 @@ const CarDetails = () => {
                 onChange={(e) => setPickupDate(e.target.value)}
                 type="date"
                 min={new Date().toISOString().split("T")[0]}
-                className="w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-white font-semibold outline-none"
+                className="w-full rounded-2xl border border-gray-200/70 bg-white/70 px-4 py-3 text-slate-700 font-semibold outline-none focus:ring-2 focus:ring-primary/20"
                 required
               />
             </div>
 
-            {/* Return Date */}
-            <div className="flex flex-col gap-2">
-              <label className="text-white/70 font-black text-sm">
+            <div className="flex flex-col gap-2 mt-4">
+              <label className="text-slate-600 font-black text-sm">
                 Return Date
               </label>
               <input
@@ -396,25 +384,19 @@ const CarDetails = () => {
                 onChange={(e) => setReturnDate(e.target.value)}
                 type="date"
                 min={pickupDate || undefined}
-                className="w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-white font-semibold outline-none"
+                className="w-full rounded-2xl border border-gray-200/70 bg-white/70 px-4 py-3 text-slate-700 font-semibold outline-none focus:ring-2 focus:ring-primary/20"
                 required
               />
             </div>
 
-            {/* Book Button */}
             <motion.button
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="relative w-full overflow-hidden rounded-2xl bg-white py-3.5 font-black text-[#0b3dbf]
-              shadow-[0_55px_150px_-90px_rgba(0,0,0,0.95)] cursor-pointer mt-6"
+              className="group relative w-full overflow-hidden rounded-2xl bg-primary py-3.5 font-black text-white shadow-[0_35px_110px_-70px_rgba(37,99,235,0.55)] cursor-pointer mt-6"
             >
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-slate-200/90 to-transparent transition-transform duration-700 hover:translate-x-full" />
-              <span className="relative z-10">Book Now ⚡</span>
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <span className="relative z-10">Book Now 🚀</span>
             </motion.button>
-
-            <p className="text-center text-xs text-white/60 font-semibold mt-2">
-              Premium Secure Checkout ✅
-            </p>
           </div>
         </motion.form>
       </div>
@@ -422,6 +404,10 @@ const CarDetails = () => {
       {/* KEYFRAMES */}
       <style>
         {`
+          @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-16px); }
+          }
           @keyframes meshMove {
             0%, 100% { transform: translate(0px, 0px) scale(1); }
             50% { transform: translate(-25px, 16px) scale(1.03); }
